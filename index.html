@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="m/favicon.png">
 <title>Ocean Dive Tur · Escola e operadora de mergulho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@800;900&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--logo:url(m/logo-ocean-dive-tur.webp);--ab:#0B014A;--aq:#65D0F5;--co:#299DC5;--su:#65D0F5;--wh:#f4fbff;--ink:#0B014A;--oc:#034E84;--d:'Anton',Impact,sans-serif;--s:'Instrument Serif',Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -22,7 +22,7 @@ a{color:inherit}video{display:block}img{display:block;max-width:100%}
 .btn:hover{translate:0 -3px}
 .btn.co{background:var(--co);color:var(--ink);box-shadow:0 10px 30px rgba(41,157,197,.45)}
 .btn.aq{background:var(--aq);color:var(--ink);box-shadow:0 10px 30px rgba(101,208,245,.35)}
-.btn.gl{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px)}
+.btn.gl{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);}
 .btn.dk{background:var(--ink);color:#fff}
 section{position:relative}
 .ttl{font-size:clamp(48px,7vw,112px)}
@@ -32,15 +32,17 @@ section{position:relative}
 .card{background:var(--wh);color:var(--ink);border-radius:26px;box-shadow:0 2px 3px rgba(0,20,40,.12),0 16px 40px rgba(0,20,40,.3)}
 .ph{border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(0,10,25,.45)}
 .ph img{width:100%;height:100%;object-fit:cover}
-.rays{position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(100deg,transparent 0 60px,rgba(255,255,255,.035) 60px 90px,transparent 90px 170px);mix-blend-mode:screen;animation:ry 9s ease-in-out infinite alternate}
+.rays{position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(100deg,transparent 0 60px,rgba(255,255,255,.035) 60px 90px,transparent 90px 170px);will-change:transform,opacity;animation:ry 9s ease-in-out infinite alternate}
 @keyframes ry{to{transform:translateX(-80px) skewX(-4deg)}}
 main{position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#depth{position:fixed;inset:0;z-index:0;pointer-events:none;background:#0B014A;opacity:0;will-change:opacity}
+.par,.big,#manta,.mq .t,#itxt{will-change:transform}
 .lg{display:block;aspect-ratio:1541/633;background:var(--logo) center/contain no-repeat}
 </style>
 </head>
 <body class="lock">
-<div class="rays" id="rays" aria-hidden="true"></div>
+<div id="depth" aria-hidden="true"></div><div class="rays" id="rays" aria-hidden="true"></div>
 
 <style>
 #ld{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#299DC5,#034E84 60%,var(--ab));display:grid;place-items:center;overflow:hidden}
@@ -57,7 +59,7 @@ main{position:relative;z-index:2}
 </div>
 
 <style>
-nav.top{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:50;width:min(1240px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:99px;background:rgba(11,1,74,.72);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(101,208,245,.25);box-shadow:0 10px 40px rgba(0,10,25,.35)}
+nav.top{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:50;width:min(1240px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:99px;background:rgba(11,1,74,.9);border:1px solid rgba(101,208,245,.25);box-shadow:0 10px 40px rgba(0,10,25,.35)}
 .logo{text-decoration:none;display:flex;align-items:center}
 .logo .lg{height:40px}
 nav.top ul{display:flex;gap:2px;list-style:none;padding:0}
@@ -66,7 +68,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 @media(max-width:980px){nav.top ul{display:none}}
 .gauge{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:40;display:grid;justify-items:center;gap:8px;font-weight:800;font-size:12px;pointer-events:none}
 .gauge .tr{width:4px;height:180px;border-radius:4px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
-.gauge .tr i{position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(var(--aq),var(--co))}
+.gauge .tr i{position:absolute;left:0;right:0;top:0;height:100%;transform:scaleY(0);transform-origin:top;will-change:transform;background:linear-gradient(var(--aq),var(--co))}
 .gauge b{font:26px/1 var(--d);font-variant-numeric:tabular-nums}
 @media(max-width:760px){.gauge{display:none}}
 </style>
@@ -82,11 +84,11 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 <style>
 #topo{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
 #topo .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,1,74,.45),rgba(11,1,74,.05) 40%,rgba(11,1,74,.15) 60%,rgba(3,78,132,1) 100%)}
-#topo .big{position:absolute;left:0;right:0;top:13%;display:flex;justify-content:center;font:clamp(140px,30vw,540px)/.8 var(--d);text-transform:uppercase;white-space:nowrap;color:var(--wh);mix-blend-mode:overlay;opacity:.95;pointer-events:none}
-#topo .big2{mix-blend-mode:normal;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
-#topo .big span{display:inline-block}
-#manta{position:absolute;z-index:3;width:min(62vw,860px);left:50%;top:20%;translate:-38% 0;filter:drop-shadow(0 40px 40px rgba(0,10,25,.45))}
-#manta img{width:100%;height:auto;animation:sw 7s ease-in-out infinite}
+#topo .big{position:absolute;left:0;right:0;top:15%;display:flex;justify-content:center;align-items:center;gap:.02em;font:900 clamp(96px,22vw,400px)/1 Montserrat,var(--d);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;pointer-events:none;filter:drop-shadow(0 10px 26px rgba(11,1,74,.45))}
+#topo .big .lo{display:block;width:.76em;height:.76em;margin-right:.02em;border-radius:50%;box-shadow:0 0 0 .025em rgba(255,255,255,.9)}
+#topo .big .lt{display:inline-block;background:linear-gradient(180deg,#ffffff 0%,#eef3f7 30%,#a7b2bc 52%,#f7fafc 70%,#ccd5dd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .01em}
+#manta{position:absolute;z-index:3;width:min(62vw,860px);left:50%;top:20%;translate:-38% 0}
+#manta img{width:100%;height:auto;filter:drop-shadow(0 40px 40px rgba(0,10,25,.45));will-change:transform;animation:sw 7s ease-in-out infinite}
 @keyframes sw{50%{transform:translate(-14px,-18px) rotate(-2deg)}}
 #topo .cap{position:absolute;left:0;right:0;bottom:clamp(24px,6vh,60px);z-index:5}
 #topo .cap .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
@@ -96,13 +98,12 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 #topo .side p{text-shadow:0 2px 14px rgba(0,10,25,.6)}
 #topo .row{display:flex;gap:10px;flex-wrap:wrap}
 #topo .note{position:absolute;right:16px;top:92px;font-size:11px;opacity:.7;z-index:5}
-@media(max-width:760px){#topo .big{top:17%}#manta{width:96vw;top:24%;translate:-50% 0}#topo .tint{background:linear-gradient(180deg,rgba(11,1,74,.45),transparent 35%,rgba(3,78,132,.85) 62%,#034E84 100%)}}
+@media(max-width:760px){#topo .big{top:19%;font-size:20.5vw}#manta{width:96vw;top:24%;translate:-50% 0}#topo .tint{background:linear-gradient(180deg,rgba(11,1,74,.45),transparent 35%,rgba(3,78,132,.85) 62%,#034E84 100%)}}
 </style>
 <header id="topo">
  <video class="bgv" data-v="hero" poster="m/img13.jpg" autoplay muted loop playsinline></video>
  <div class="tint"></div>
- <div class="big big2" aria-hidden="true">Ocean</div>
- <div class="big" id="bigt" aria-hidden="true">Ocean</div>
+ <div class="big" id="bigt" role="img" aria-label="Ocean"><img class="lo" src="m/logo.svg" alt="" decoding="async"><span class="lt">C</span><span class="lt">E</span><span class="lt">A</span><span class="lt">N</span></div>
  <div id="manta"><img id="mantai" src="data:," data-img="manta_cut" alt="Mergulhador nadando ao lado de uma raia-manta"></div>
  <p class="note">Imagens ilustrativas</p>
  <div class="cap"><div class="wrap">
@@ -145,8 +146,8 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
    <div class="row rv" style="margin-top:26px"><a class="btn aq" href="#contato">Falar com a equipe</a></div>
   </div>
   <div class="col">
-   <div class="ph a1 par" data-s="-8"><img src="data:," data-img="fotografo" alt="Mergulhadores fotografando um naufrágio" loading="lazy"></div>
-   <div class="ph a2 par" data-s="10"><img src="data:," data-img="barco" alt="Mergulhador sentado no barco se preparando" loading="lazy"></div>
+   <div class="ph a1 par" data-s="-8"><img src="data:," data-img="fotografo" alt="Mergulhadores fotografando um naufrágio" loading="lazy" decoding="async"></div>
+   <div class="ph a2 par" data-s="10"><img src="data:," data-img="barco" alt="Mergulhador sentado no barco se preparando" loading="lazy" decoding="async"></div>
    <div class="pill"><b>10</b>anos no mar</div>
   </div>
  </div>
@@ -177,9 +178,9 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
     <div class="stp" data-i="2"><span class="n">3</span><div><h3>Mergulhe</h3><p>O instrutor fica ao seu lado o tempo todo, e o mergulho pode contar para o curso Open Water.</p></div></div>
    </div>
    <div class="stick" id="stick">
-    <div class="ph on"><img src="data:," data-img="barco" alt="" loading="lazy"></div>
-    <div class="ph"><img src="data:," data-img="equipamento" alt="" loading="lazy"></div>
-    <div class="ph"><img src="data:," data-img="tartaruga" alt="" loading="lazy"></div>
+    <div class="ph on"><img src="data:," data-img="barco" alt="" loading="lazy" decoding="async"></div>
+    <div class="ph"><img src="data:," data-img="equipamento" alt="" loading="lazy" decoding="async"></div>
+    <div class="ph"><img src="data:," data-img="tartaruga" alt="" loading="lazy" decoding="async"></div>
    </div>
   </div>
  </div>
@@ -307,7 +308,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 </style>
 <section id="equipamentos">
  <div class="wrap">
-  <div class="duo"><div class="ph par" data-s="-6"><img src="data:," data-img="cilindros" alt="Equipamentos de mergulho no barco" loading="lazy"></div><div class="ph par" data-s="8"><img src="data:," data-img="equipamento" alt="Mergulhador ajustando o colete e o manômetro" loading="lazy"></div></div>
+  <div class="duo"><div class="ph par" data-s="-6"><img src="data:," data-img="cilindros" alt="Equipamentos de mergulho no barco" loading="lazy" decoding="async"></div><div class="ph par" data-s="8"><img src="data:," data-img="equipamento" alt="Mergulhador ajustando o colete e o manômetro" loading="lazy" decoding="async"></div></div>
   <div>
    <h2 class="ttl rv">Equipamentos: <em>venda e manutenção.</em></h2>
    <div class="lst rv"><div><b>Escolha</b><span>Ajuda para escolher o equipamento certo para o seu nível e o seu tipo de mergulho.</span></div><div><b>Ajuste</b><span>Máscara, nadadeiras e colete ajustados ao seu corpo.</span></div><div><b>Revisão</b><span>Manutenção periódica para mergulhar com segurança.</span></div></div>
@@ -415,7 +416,7 @@ footer .fr2{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;m
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const G=window.gsap;if(G&&window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
+const G=window.gsap;if(G&&window.ScrollTrigger){G.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true})}
 const IM=window.IMG||{};$$('[data-img]').forEach(i=>{i.src=IM[i.dataset.img]||'m/'+i.dataset.img+'.webp'});$('#ilha .bg').style.backgroundImage=`url(${IM.ilhagrande||'m/ilhagrande.webp'})`;
 
 /* vídeos: embutidos no arquivo (blob) ou na pasta m/ */
@@ -435,7 +436,7 @@ $('#trail').innerHTML=LV.map(l=>`<div class="lv rv"><div class="card c"><small>$
 
 const T=[['nac','Ilha Grande','RJ · naufrágios, tartarugas e paredes','ilhagrande'],['nac','Arraial do Cabo','RJ · água fria e cristalina','tartaruga'],['nac','Fernando de Noronha','PE · tartarugas e vida marinha','mar'],['int','Bali','Indonésia · naufrágios e corais','bali'],['int','Mar Vermelho','Egito · naufrágios históricos','naufragio'],['int','Raias-manta','Roteiro com encontros com mantas','manta'],['cor','Experiência em equipe','Um dia de mergulho para a sua empresa','fotografo'],['cor','Saída corporativa','Barco exclusivo com roteiro sob medida','barco'],['nac','Naufrágios do litoral','Roteiro de naufrágios com a equipe','naufragio2']];
 const TN={nac:['Nacional',''],int:['Internacional','i'],cor:['Corporativo','c']};
-$('#trips').innerHTML=T.map(t=>`<article class="tp" data-t="${t[0]}"><img src="${(window.IMG||{})[t[3]]||'m/'+t[3]+'.webp'}" alt="${t[1]}" loading="lazy"><div class="sh"></div><div class="tx"><span class="k ${TN[t[0]][1]}">${TN[t[0]][0]}</span><h3>${t[1]}</h3><p>${t[2]}</p></div></article>`).join('');
+$('#trips').innerHTML=T.map(t=>`<article class="tp" data-t="${t[0]}"><img src="${(window.IMG||{})[t[3]]||'m/'+t[3]+'.webp'}" alt="${t[1]}" loading="lazy" decoding="async"><div class="sh"></div><div class="tx"><span class="k ${TN[t[0]][1]}">${TN[t[0]][0]}</span><h3>${t[1]}</h3><p>${t[2]}</p></div></article>`).join('');
 const TB=[['all','Todas'],['nac','Nacionais'],['int','Internacionais'],['cor','Corporativo']];
 $('#tabs').innerHTML=TB.map((t,i)=>`<button aria-pressed="${i===0}" data-f="${t[0]}">${t[1]}</button>`).join('');
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f,sh=$$('.tp').filter(t=>f==='all'||t.dataset.t===f);$$('.tp').forEach(t=>t.hidden=!sh.includes(t));if(G&&!RM)G.fromTo(sh,{y:40,opacity:0},{y:0,opacity:1,duration:.6,stagger:.06,ease:'expo.out',clearProps:'transform,opacity'})});
@@ -473,12 +474,12 @@ let lenis;
 function start(){
  st.p=1;draw();document.body.classList.remove('lock');
  if(!G||RM){ld.remove();return}
- const big=$('#bigt');big.innerHTML=big.textContent.split('').map(c=>`<span>${c}</span>`).join('');
  G.timeline()
   .to(ld,{clipPath:'circle(0% at 50% 50%)',duration:1.1,ease:'expo.inOut'})
   .set(ld,{display:'none'})
   .from(hv,{scale:1.3,duration:2,ease:'expo.out'},'-=.8')
-  .from('#bigt span',{yPercent:110,duration:1.1,stagger:.06,ease:'expo.out'},'-=1.9')
+  .from('#bigt .lo',{scale:0,rotate:-180,duration:1.4,ease:'expo.out'},'-=1.9')
+  .from('#bigt .lt',{yPercent:110,opacity:0,duration:1.1,stagger:.06,ease:'expo.out'},'-=1.3')
   .from('#manta',{x:-260,y:120,opacity:0,rotate:-10,duration:2,ease:'expo.out'},'-=1.4')
   .from('#ht,#topo .side',{y:40,opacity:0,duration:1,stagger:.12,ease:'power3.out',clearProps:'transform,opacity'},'-=1.5')
   .from('nav.top',{y:-90,duration:.9,ease:'expo.out',clearProps:'transform'},'-=1');
@@ -489,9 +490,8 @@ function setup(){
  if(window.Lenis){lenis=new Lenis({lerp:.1,autoRaf:false});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:a.getAttribute('href')==='#topo'?0:-20})}}))}
  /* quanto mais você desce, mais fundo e escuro fica o mar */
- const cols=['#034E84','#04447c','#053a72','#072d68','#091c5b','#0B014A'];
- const ci=G.utils.interpolate(cols);
- ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{document.body.style.background=ci(s.progress);$('#gi').style.height=s.progress*100+'%';$('#gm').textContent=Math.round(s.progress*40)+' m';$('#rays').style.opacity=1-s.progress}});
+ const dp=$('#depth'),gi=$('#gi'),gm=$('#gm'),ry=$('#rays');let lm=-1;
+ ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{const p=s.progress;dp.style.opacity=p;gi.style.transform=`scaleY(${p})`;ry.style.opacity=1-p;const m=Math.round(p*40);if(m!==lm){lm=m;gm.textContent=m+' m'}}});
  const hs={trigger:'#topo',start:'top top',end:'bottom top',scrub:true};
  G.to('.big',{yPercent:40,ease:'none',scrollTrigger:hs});
  G.to('#manta',{yPercent:-40,xPercent:20,rotate:6,ease:'none',scrollTrigger:hs});
@@ -507,7 +507,7 @@ function setup(){
   .to('#iinfo',{opacity:1,duration:.2},.85).set('#iinfo',{pointerEvents:'auto'},.95);
  G.from('#gtf',{yPercent:70,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'footer',start:'top 92%'}});
  const mt=$$('.mq .t');let v=1;ScrollTrigger.create({onUpdate:s=>{v=1+Math.min(Math.abs(s.getVelocity())/500,5)}});
- G.ticker.add(()=>{mt.forEach(t=>t.getAnimations().forEach(a=>a.playbackRate+=(v-a.playbackRate)*.1));v+=(1-v)*.05});
+ const ma=mt.flatMap(t=>t.getAnimations());G.ticker.add(()=>{if(Math.abs(v-1)<.002&&Math.abs(ma[0].playbackRate-1)<.002)return;ma.forEach(a=>a.playbackRate+=(v-a.playbackRate)*.1);v+=(1-v)*.05});
 }
 }
 </script>
