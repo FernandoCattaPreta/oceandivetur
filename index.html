@@ -429,7 +429,7 @@ $$('video.lz').forEach(v=>io.observe(v));
 const ld=$('#ld');for(let i=0;i<26;i++){const b=document.createElement('i');b.className='b';const s=6+Math.random()*26;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;--dx:${(Math.random()-.5)*80}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*6}s`;ld.appendChild(b)}
 
 /* conteúdo */
-const W=['Mergulho de experiência','Cursos de mergulho','Viagens','Ilha Grande','Corporativo','Família','Equipamentos'];const wh=W.map(w=>`<span>${w} <b>●</b></span>`).join('');$('#mq1').innerHTML=wh+wh;
+const W=['Cursos de mergulho','Viagens','Equipamentos'];const w1=W.map(w=>`<span>${w} <b>●</b></span>`).join(''),wh=w1+w1+w1;$('#mq1').innerHTML=wh+wh;
 
 const LV=[['Primeiro contato','Mergulho de experiência','Um mergulho acompanhado pelo instrutor, sem precisar de curso.'],['Certificação','Open Water','O curso que te deixa mergulhar com autonomia, com dupla.'],['Próximo nível','Avançado','Mais profundidade, navegação e novos ambientes.'],['Segurança','Resgate','Prevenção e resposta a problemas, para você e sua dupla.'],['Carreira','Profissional','Para quem quer guiar e trabalhar com mergulho.']];
 $('#trail').innerHTML=LV.map(l=>`<div class="lv rv"><div class="card c"><small>${l[0]}</small><h3>${l[1]}</h3><p>${l[2]}</p></div></div>`).join('');
