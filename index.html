@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="m/favicon.png">
 <title>Ocean Dive Tur · Escola e operadora de mergulho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ab:#031a2e;--aq:#00e5d1;--co:#ff6b4a;--su:#ffd23f;--wh:#f4fbff;--ink:#062338;--d:'Anton',Impact,sans-serif;--s:'Instrument Serif',Georgia,serif;color-scheme:dark}
+:root{--logo:url(m/logo-ocean-dive-tur.webp);--ab:#0B014A;--aq:#65D0F5;--co:#299DC5;--su:#65D0F5;--wh:#f4fbff;--ink:#0B014A;--oc:#034E84;--d:'Anton',Impact,sans-serif;--s:'Instrument Serif',Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-padding-top:84px}
-body{background:#0a6f96;color:var(--wh);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{background:#034E84;color:var(--wh);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 body.lock{overflow:hidden}
 h1,h2,h3,h4{font-family:var(--d);font-weight:400;line-height:.92;text-transform:uppercase}
 em{font-family:var(--s);font-style:italic;text-transform:none;font-weight:400}
@@ -19,8 +20,8 @@ a{color:inherit}video{display:block}img{display:block;max-width:100%}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;font:800 15px Manrope,sans-serif;translate:0 0;transition:translate .3s,box-shadow .3s,background .3s}
 .btn:hover{translate:0 -3px}
-.btn.co{background:var(--co);color:#fff;box-shadow:0 10px 30px rgba(255,107,74,.45)}
-.btn.aq{background:var(--aq);color:var(--ink);box-shadow:0 10px 30px rgba(0,229,209,.35)}
+.btn.co{background:var(--co);color:var(--ink);box-shadow:0 10px 30px rgba(41,157,197,.45)}
+.btn.aq{background:var(--aq);color:var(--ink);box-shadow:0 10px 30px rgba(101,208,245,.35)}
 .btn.gl{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px)}
 .btn.dk{background:var(--ink);color:#fff}
 section{position:relative}
@@ -35,15 +36,16 @@ section{position:relative}
 @keyframes ry{to{transform:translateX(-80px) skewX(-4deg)}}
 main{position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lg{display:block;aspect-ratio:1541/633;background:var(--logo) center/contain no-repeat}
 </style>
 </head>
 <body class="lock">
 <div class="rays" id="rays" aria-hidden="true"></div>
 
 <style>
-#ld{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#0aa3c4,#053a5c 60%,var(--ab));display:grid;place-items:center;overflow:hidden}
+#ld{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#299DC5,#034E84 60%,var(--ab));display:grid;place-items:center;overflow:hidden}
 #ld .in{position:relative;display:grid;justify-items:center;gap:10px;text-align:center}
-#ld .wm{font:800 15px Manrope,sans-serif;letter-spacing:.02em}
+#ld .wm{height:90px;margin-bottom:6px}
 #ld .n{font:clamp(110px,20vw,240px)/.85 var(--d);font-variant-numeric:tabular-nums;color:var(--wh)}
 #ld .n small{font-size:.35em;color:var(--aq);margin-left:8px}
 #ld .t{font-size:14px;font-weight:700;color:var(--aq)}
@@ -51,13 +53,13 @@ main{position:relative;z-index:2}
 @keyframes up{to{transform:translate(var(--dx),-110vh)}}
 </style>
 <div id="ld" role="status" aria-label="Carregando">
- <div class="in"><span class="wm">OCEAN DIVE TUR</span><div class="n"><span id="ldn">0</span><small>m</small></div><span class="t">Descendo devagar, equalizando…</span></div>
+ <div class="in"><span class="wm lg" role="img" aria-label="Ocean Dive Tur"></span><div class="n"><span id="ldn">0</span><small>m</small></div><span class="t">Descendo devagar, equalizando…</span></div>
 </div>
 
 <style>
-nav.top{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:50;width:min(1240px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:99px;background:rgba(3,26,46,.72);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(0,229,209,.25);box-shadow:0 10px 40px rgba(0,10,25,.35)}
-.logo{text-decoration:none;font:22px/1 var(--d);text-transform:uppercase;letter-spacing:.01em}
-.logo span{color:var(--aq)}
+nav.top{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:50;width:min(1240px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:99px;background:rgba(11,1,74,.72);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(101,208,245,.25);box-shadow:0 10px 40px rgba(0,10,25,.35)}
+.logo{text-decoration:none;display:flex;align-items:center}
+.logo .lg{height:40px}
 nav.top ul{display:flex;gap:2px;list-style:none;padding:0}
 nav.top ul a{display:block;padding:10px 12px;border-radius:99px;text-decoration:none;font-weight:700;font-size:14px;transition:background .25s,color .25s}
 nav.top ul a:hover{background:var(--aq);color:var(--ink)}
@@ -69,7 +71,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 @media(max-width:760px){.gauge{display:none}}
 </style>
 <nav class="top" aria-label="Principal">
- <a class="logo" href="#topo">Ocean <span>Dive</span> Tur</a>
+ <a class="logo" href="#topo"><span class="lg" role="img" aria-label="Ocean Dive Tur"></span></a>
  <ul><li><a href="#sobre">Sobre</a></li><li><a href="#cursos">Cursos</a></li><li><a href="#viagens">Viagens</a></li><li><a href="#equipamentos">Equipamentos</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#contato">Onde estamos</a></li></ul>
  <a class="btn co" href="#contato" style="min-height:44px">Quero mergulhar</a>
 </nav>
@@ -79,7 +81,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 <main>
 <style>
 #topo{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
-#topo .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,26,46,.45),rgba(3,26,46,.05) 40%,rgba(3,26,46,.15) 60%,rgba(10,111,150,1) 100%)}
+#topo .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,1,74,.45),rgba(11,1,74,.05) 40%,rgba(11,1,74,.15) 60%,rgba(3,78,132,1) 100%)}
 #topo .big{position:absolute;left:0;right:0;top:13%;display:flex;justify-content:center;font:clamp(140px,30vw,540px)/.8 var(--d);text-transform:uppercase;white-space:nowrap;color:var(--wh);mix-blend-mode:overlay;opacity:.95;pointer-events:none}
 #topo .big2{mix-blend-mode:normal;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
 #topo .big span{display:inline-block}
@@ -94,7 +96,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 #topo .side p{text-shadow:0 2px 14px rgba(0,10,25,.6)}
 #topo .row{display:flex;gap:10px;flex-wrap:wrap}
 #topo .note{position:absolute;right:16px;top:92px;font-size:11px;opacity:.7;z-index:5}
-@media(max-width:760px){#topo .big{top:17%}#manta{width:96vw;top:24%;translate:-50% 0}#topo .tint{background:linear-gradient(180deg,rgba(3,26,46,.45),transparent 35%,rgba(10,111,150,.85) 62%,#0a6f96 100%)}}
+@media(max-width:760px){#topo .big{top:17%}#manta{width:96vw;top:24%;translate:-50% 0}#topo .tint{background:linear-gradient(180deg,rgba(11,1,74,.45),transparent 35%,rgba(3,78,132,.85) 62%,#034E84 100%)}}
 </style>
 <header id="topo">
  <video class="bgv" data-v="hero" poster="m/img13.jpg" autoplay muted loop playsinline></video>
@@ -139,7 +141,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
   <div>
    <h2 class="ttl rv">Escola, operadora e loja <em>com a mesma equipe.</em></h2>
    <p class="lead rv">Quem te acompanha no primeiro mergulho é a mesma equipe que te certifica, viaja com você e ajuda a escolher o seu equipamento.</p>
-   <div class="tri rv"><div><b>Escola</b><span>Batismo e cursos com certificação SSI.</span></div><div><b>Operadora</b><span>Viagens nacionais, internacionais e corporativas.</span></div><div><b>Loja</b><span>Venda, ajuste e manutenção de equipamentos.</span></div></div>
+   <div class="tri rv"><div><b>Escola</b><span>Mergulho de experiência e cursos com certificação.</span></div><div><b>Operadora</b><span>Viagens nacionais, internacionais e corporativas.</span></div><div><b>Loja</b><span>Venda, ajuste e manutenção de equipamentos.</span></div></div>
    <div class="row rv" style="margin-top:26px"><a class="btn aq" href="#contato">Falar com a equipe</a></div>
   </div>
   <div class="col">
@@ -189,10 +191,10 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 .trail{margin-top:44px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
 .trail::before{content:"";position:absolute;left:0;right:0;top:44px;height:3px;background:repeating-linear-gradient(90deg,var(--aq) 0 14px,transparent 14px 24px)}
 .lv{position:relative;padding-top:80px}
-.lv::before{content:"";position:absolute;left:0;top:30px;width:30px;height:30px;border-radius:50%;background:var(--aq);box-shadow:0 0 0 8px rgba(0,229,209,.25)}
-.lv:nth-child(n+3)::before{background:var(--su);box-shadow:0 0 0 8px rgba(255,210,63,.25)}
+.lv::before{content:"";position:absolute;left:0;top:30px;width:30px;height:30px;border-radius:50%;background:var(--aq);box-shadow:0 0 0 8px rgba(101,208,245,.25)}
+.lv:nth-child(n+3)::before{background:var(--su);box-shadow:0 0 0 8px rgba(101,208,245,.25)}
 .lv .c{padding:20px;height:100%}
-.lv small{font-weight:800;font-size:12px;color:#0a7f9e}
+.lv small{font-weight:800;font-size:12px;color:#034E84}
 .lv h3{font-size:clamp(24px,2.2vw,34px);margin:6px 0 8px}
 .lv p{font-size:14px;color:#355468}
 .spec{margin-top:34px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -203,7 +205,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 </style>
 <section id="cursos">
  <div class="wrap">
-  <div class="hd"><h2 class="ttl rv">Sua trilha <em>no mergulho.</em></h2><p class="lead rv">Do batismo aos níveis avançados, com certificação SSI. Durações e valores variam por turma: confirme com a equipe.</p></div>
+  <div class="hd"><h2 class="ttl rv">Sua trilha <em>no mergulho.</em></h2><p class="lead rv">Do primeiro mergulho aos níveis avançados, com certificação. Durações e valores variam por turma: confirme com a equipe.</p></div>
   <div class="trail" id="trail"></div>
   <div class="spec rv"><b>Especialidades</b><span>Naufrágio</span><span>Nitrox</span><span>Fotografia subaquática</span><span>Mergulho noturno</span><span>Flutuabilidade</span><span>Profundo</span><span>Navegação</span></div>
  </div>
@@ -219,7 +221,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 .tp{position:relative;height:420px;border-radius:26px;overflow:hidden;box-shadow:0 24px 50px rgba(0,10,25,.4);isolation:isolate}
 .tp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}
 .tp:hover img{scale:1.08}
-.tp .sh{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(3,26,46,.92),transparent)}
+.tp .sh{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(11,1,74,.92),transparent)}
 .tp .tx{position:absolute;left:20px;right:20px;bottom:20px}
 .tp .k{display:inline-block;font-weight:800;font-size:12px;padding:6px 10px;border-radius:99px;background:var(--aq);color:var(--ink);margin-bottom:10px}
 .tp .k.i{background:var(--su)}.tp .k.c{background:var(--co);color:#fff}
@@ -246,7 +248,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 .ms button{flex:1;min-height:44px;border:0;border-radius:14px;background:#e3f3f8;color:var(--ink);font:800 14px Manrope,sans-serif;cursor:pointer}
 .ms button[aria-pressed=true]{background:var(--ink);color:#fff}
 .ev{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:18px;background:#fff;margin-top:8px;box-shadow:0 1px 2px rgba(0,20,40,.08)}
-.ev .dt{text-align:center;background:linear-gradient(135deg,#00c9e0,#0a7f9e);color:#fff;border-radius:14px;padding:8px 0}
+.ev .dt{text-align:center;background:linear-gradient(135deg,#299DC5,#034E84);color:#fff;border-radius:14px;padding:8px 0}
 .ev .dt b{display:block;font:30px/1 var(--d)}
 .ev .dt span{font-size:12px;font-weight:800}
 .ev h4{font:24px/1 var(--d)}
@@ -268,7 +270,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 #ilha{height:240vh}
 #ilha .st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 #ilha .bg{position:absolute;inset:0;background:center/cover}
-#ilha .mask{position:absolute;inset:0;background:#0a6f96;mix-blend-mode:multiply;display:grid;place-items:center}
+#ilha .mask{position:absolute;inset:0;background:#034E84;mix-blend-mode:multiply;display:grid;place-items:center}
 #ilha .mask div{font:clamp(100px,19vw,330px)/.82 var(--d);text-transform:uppercase;color:#fff;text-align:center;transform-origin:50% 50%}
 #ilha .info{position:absolute;left:0;right:0;bottom:7vh;opacity:0;pointer-events:none}
 #ilha .info .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
@@ -276,8 +278,8 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 #ilha h2 em{color:var(--su)}
 #ilha ul{list-style:none;padding:0;display:grid;gap:8px}
 #ilha li{padding:14px 18px;border-radius:18px;background:var(--wh);color:var(--ink);font-weight:700}
-#ilha li b{color:#0a7f9e}
-#ilha .shd{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(3,26,46,.85),transparent 60%)}
+#ilha li b{color:#034E84}
+#ilha .shd{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(11,1,74,.85),transparent 60%)}
 #ilha .k{position:absolute;top:110px;left:0;right:0;text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
 @media(max-width:760px){#ilha .info .wrap{grid-template-columns:1fr}#ilha .mask div{font-size:31vw}}
 </style>
@@ -288,7 +290,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
   <p class="k" id="ik">Role para mergulhar · Ilha Grande, RJ</p>
   <div class="info" id="iinfo"><div class="shd"></div><div class="wrap">
    <div><h2>Água clara, tartarugas <em>e naufrágios.</em></h2><p style="margin:14px 0 18px;max-width:44ch;text-shadow:0 2px 12px rgba(0,0,0,.6)">Ilha Grande tem água transparente, tartarugas, naufrágios e mergulhos de parede.</p><a class="btn su btn co" href="#contato" data-int="Mergulho em Ilha Grande">Quero ir para Ilha Grande</a></div>
-   <ul><li><b>Batismo</b> para quem nunca mergulhou</li><li><b>Mergulho turístico</b> para certificados</li><li><b>Saídas em grupo</b> com a equipe</li></ul>
+   <ul><li><b>Mergulho de experiência</b> para quem nunca mergulhou</li><li><b>Mergulho turístico</b> para certificados</li><li><b>Saídas em grupo</b> com a equipe</li></ul>
   </div></div>
  </div>
 </section>
@@ -318,7 +320,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 #familia{padding:40px 0 120px}
 #familia .bx{position:relative;border-radius:36px;overflow:hidden;min-height:520px;display:grid;align-items:end;box-shadow:0 30px 70px rgba(0,10,25,.45)}
 #familia .bx .bgv{z-index:0}
-#familia .bx .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,26,46,.85),rgba(3,26,46,.2) 70%)}
+#familia .bx .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,1,74,.85),rgba(11,1,74,.2) 70%)}
 #familia .tx{position:relative;padding:clamp(24px,5vw,60px);max-width:620px}
 #familia h2{font-size:clamp(46px,6vw,96px)}
 #familia h2 em{color:var(--su)}
@@ -327,7 +329,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 <section id="familia">
  <div class="wrap"><div class="bx">
   <video class="bgv lz" data-v="grupo" poster="m/img14.jpg" muted loop playsinline></video><div class="sh"></div>
-  <div class="tx"><h2 class="rv">Mergulho <em>em família.</em></h2><p class="rv">Quem é certificado mergulha, e quem está começando faz um batismo ou um snorkel acompanhado. Todo mundo no mesmo barco, no mesmo dia.</p><a class="btn co rv" href="#contato" data-int="Mergulho em família">Planejar passeio em família</a></div>
+  <div class="tx"><h2 class="rv">Mergulho <em>em família.</em></h2><p class="rv">Quem é certificado mergulha, e quem está começando faz um mergulho de experiência ou um snorkel acompanhado. Todo mundo no mesmo barco, no mesmo dia.</p><a class="btn co rv" href="#contato" data-int="Mergulho em família">Planejar passeio em família</a></div>
  </div></div>
 </section>
 
@@ -353,7 +355,7 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 <style>
 #contato{padding:120px 0 80px;overflow:hidden;isolation:isolate}
 #contato>.bgv{z-index:-2}
-#contato .sh{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#031a2e 0%,rgba(3,26,46,.55) 25%,rgba(3,26,46,.7) 100%)}
+#contato .sh{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0B014A 0%,rgba(11,1,74,.55) 25%,rgba(11,1,74,.7) 100%)}
 #contato .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
 #contato h2 em{color:var(--su)}
 .where{margin-top:26px;display:grid;gap:10px}
@@ -363,14 +365,14 @@ nav.top ul a:hover{background:var(--aq);color:var(--ink)}
 form.card{padding:24px;display:grid;gap:16px}
 form label{font-weight:800;font-size:14px;display:grid;gap:6px}
 form input[type=text],form textarea,form select{font:500 16px Manrope,sans-serif;padding:14px 16px;border-radius:14px;border:2px solid #d6e9f0;background:#fff;color:var(--ink);width:100%}
-form input:focus,form textarea:focus,form select:focus{outline:none;border-color:#00b8cf}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:#299DC5}
 .lvls{display:flex;gap:6px;flex-wrap:wrap}
 .lvls label,.ints label{position:relative;display:inline-flex;font-weight:700;font-size:14px}
 .lvls input,.ints input{position:absolute;opacity:0;inset:0;cursor:pointer}
 .lvls span,.ints span{padding:10px 14px;border-radius:99px;background:#e3f3f8;border:2px solid transparent;transition:background .2s,color .2s}
 .lvls input:checked+span{background:var(--ink);color:#fff}
 .ints{display:flex;gap:6px;flex-wrap:wrap}
-.ints input:checked+span{background:var(--aq);color:var(--ink);border-color:#00b8cf}
+.ints input:checked+span{background:var(--aq);color:var(--ink);border-color:#299DC5}
 .lvls input:focus-visible+span,.ints input:focus-visible+span{outline:3px solid var(--co)}
 .out{display:none;background:#e3f3f8;border-radius:16px;padding:16px;white-space:pre-wrap;font-size:15px}
 .out.on{display:block}
@@ -402,10 +404,10 @@ form input:focus,form textarea:focus,form select:focus{outline:none;border-color
 
 <style>
 footer{background:var(--ab);padding:60px 0 26px;overflow:hidden}
-footer .gt{font:clamp(80px,15.5vw,280px)/.82 var(--d);text-transform:uppercase;text-align:center;white-space:nowrap;background:linear-gradient(180deg,#7ff7ee,var(--aq) 40%,#0a7f9e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+footer .gt{display:flex;justify-content:center}footer .gt .lg{width:min(560px,82vw);height:auto}
 footer .fr2{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;font-size:13px;color:rgba(255,255,255,.65)}
 </style>
-<footer><div class="gt" id="gtf">Ocean Dive.</div><div class="wrap fr2"><span>Ocean Dive Tur · escola, operadora e loja de mergulho · São Paulo, SP</span><span>Fotos e vídeos ilustrativos (Pexels)</span></div></footer>
+<footer><div class="gt" id="gtf"><span class="lg" role="img" aria-label="Ocean Dive Tur"></span></div><div class="wrap fr2"><span>Ocean Dive Tur · escola, operadora e loja de mergulho · São Paulo, SP</span><span>Fotos e vídeos ilustrativos (Pexels)</span></div></footer>
 </main>
 
 <script src="m/vendor.js"></script>
@@ -426,12 +428,12 @@ $$('video.lz').forEach(v=>io.observe(v));
 const ld=$('#ld');for(let i=0;i<26;i++){const b=document.createElement('i');b.className='b';const s=6+Math.random()*26;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;--dx:${(Math.random()-.5)*80}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*6}s`;ld.appendChild(b)}
 
 /* conteúdo */
-const W=['Batismo','Cursos SSI','Viagens','Ilha Grande','Corporativo','Família','Equipamentos'];const wh=W.map(w=>`<span>${w} <b>●</b></span>`).join('');$('#mq1').innerHTML=wh+wh;
+const W=['Mergulho de experiência','Cursos de mergulho','Viagens','Ilha Grande','Corporativo','Família','Equipamentos'];const wh=W.map(w=>`<span>${w} <b>●</b></span>`).join('');$('#mq1').innerHTML=wh+wh;
 
-const LV=[['Primeiro contato','Batismo','Um mergulho acompanhado pelo instrutor, sem precisar de curso.'],['Certificação','Open Water','O curso que te deixa mergulhar com autonomia, com dupla.'],['Próximo nível','Avançado','Mais profundidade, navegação e novos ambientes.'],['Segurança','Resgate','Prevenção e resposta a problemas, para você e sua dupla.'],['Carreira','Profissional','Para quem quer guiar e trabalhar com mergulho.']];
+const LV=[['Primeiro contato','Mergulho de experiência','Um mergulho acompanhado pelo instrutor, sem precisar de curso.'],['Certificação','Open Water','O curso que te deixa mergulhar com autonomia, com dupla.'],['Próximo nível','Avançado','Mais profundidade, navegação e novos ambientes.'],['Segurança','Resgate','Prevenção e resposta a problemas, para você e sua dupla.'],['Carreira','Profissional','Para quem quer guiar e trabalhar com mergulho.']];
 $('#trail').innerHTML=LV.map(l=>`<div class="lv rv"><div class="card c"><small>${l[0]}</small><h3>${l[1]}</h3><p>${l[2]}</p></div></div>`).join('');
 
-const T=[['nac','Ilha Grande','RJ · naufrágios, tartarugas e paredes','ilhagrande'],['nac','Arraial do Cabo','RJ · água fria e cristalina','tartaruga'],['nac','Fernando de Noronha','PE · tartarugas e vida marinha','mar'],['int','Bali','Indonésia · naufrágios e corais','bali'],['int','Mar Vermelho','Egito · naufrágios históricos','naufragio'],['int','Raias-manta','Roteiro com encontros com mantas','manta'],['cor','Batismo em equipe','Um dia de mergulho para a sua empresa','fotografo'],['cor','Saída corporativa','Barco exclusivo com roteiro sob medida','barco'],['nac','Naufrágios do litoral','Roteiro de naufrágios com a equipe','naufragio2']];
+const T=[['nac','Ilha Grande','RJ · naufrágios, tartarugas e paredes','ilhagrande'],['nac','Arraial do Cabo','RJ · água fria e cristalina','tartaruga'],['nac','Fernando de Noronha','PE · tartarugas e vida marinha','mar'],['int','Bali','Indonésia · naufrágios e corais','bali'],['int','Mar Vermelho','Egito · naufrágios históricos','naufragio'],['int','Raias-manta','Roteiro com encontros com mantas','manta'],['cor','Experiência em equipe','Um dia de mergulho para a sua empresa','fotografo'],['cor','Saída corporativa','Barco exclusivo com roteiro sob medida','barco'],['nac','Naufrágios do litoral','Roteiro de naufrágios com a equipe','naufragio2']];
 const TN={nac:['Nacional',''],int:['Internacional','i'],cor:['Corporativo','c']};
 $('#trips').innerHTML=T.map(t=>`<article class="tp" data-t="${t[0]}"><img src="${(window.IMG||{})[t[3]]||'m/'+t[3]+'.webp'}" alt="${t[1]}" loading="lazy"><div class="sh"></div><div class="tx"><span class="k ${TN[t[0]][1]}">${TN[t[0]][0]}</span><h3>${t[1]}</h3><p>${t[2]}</p></div></article>`).join('');
 const TB=[['all','Todas'],['nac','Nacionais'],['int','Internacionais'],['cor','Corporativo']];
@@ -440,19 +442,19 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 
 const now=new Date(),MN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MF=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const months=[0,1,2].map(k=>new Date(now.getFullYear(),now.getMonth()+1+k,1));
-const EVD=[[[10,'Ilha Grande','Batismo e turismo · 2 dias',.6,'Mergulho em Ilha Grande'],[24,'Batismo em piscina','Para quem nunca mergulhou',.3,'Batismo']],[[7,'Arraial do Cabo','Fim de semana · certificados',.8,'Viagem nacional'],[21,'Curso Open Water','Turma de fim de semana',.5,'Curso de mergulho']],[[14,'Ilha Grande','Saída em grupo',.4,'Mergulho em Ilha Grande'],[28,'Saída em família','Batismo e snorkel acompanhado',.2,'Mergulho em família']]];
+const EVD=[[[10,'Ilha Grande','Experiência e turismo · 2 dias',.6,'Mergulho em Ilha Grande'],[24,'Experiência em piscina','Para quem nunca mergulhou',.3,'Mergulho de experiência']],[[7,'Arraial do Cabo','Fim de semana · certificados',.8,'Viagem nacional'],[21,'Curso Open Water','Turma de fim de semana',.5,'Curso de mergulho']],[[14,'Ilha Grande','Saída em grupo',.4,'Mergulho em Ilha Grande'],[28,'Saída em família','Experiência e snorkel acompanhado',.2,'Mergulho em família']]];
 $('#ms').innerHTML=months.map((m,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${MF[m.getMonth()]}</button>`).join('');
 const showM=i=>{$$('#ms button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));const m=months[i];
  $('#evs').innerHTML=EVD[i].map(e=>`<div class="ev"><div class="dt"><b>${e[0]}</b><span>${MN[m.getMonth()]}</span></div><div><h4>${e[1]}</h4><small>${e[2]} · ${Math.round((1-e[3])*12)} de 12 vagas livres</small><div class="bar"><i style="width:${e[3]*100}%"></i></div></div><a class="btn co" href="#contato" data-int="${e[4]}" data-msg="Quero reservar: ${e[1]}, ${e[0]} de ${MF[m.getMonth()].toLowerCase()}.">Reservar</a></div>`).join('');
  if(G&&!RM)G.from('#evs .ev',{x:30,opacity:0,stagger:.07,duration:.5,ease:'expo.out',clearProps:'transform,opacity'})};
 $('#ms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showM(+b.dataset.i)});showM(0);
 
-const FQ=[['Preciso saber nadar muito bem?','Para o batismo, basta se sentir confortável na água. O instrutor fica ao seu lado o tempo todo e explica tudo antes.'],['Tenho medo. Mesmo assim posso tentar?','Pode. O briefing serve justamente para isso: você treina a respiração e os sinais antes, e o mergulho é no seu ritmo.'],['Preciso levar algum equipamento?','Não. No batismo e nos cursos o equipamento é fornecido. Se quiser ter o seu, a equipe ajuda a escolher.'],['Posso mergulhar se tenho algum problema de saúde?','Antes do mergulho você responde a um questionário de saúde. Dependendo das respostas, pode ser preciso liberação médica.'],['O batismo conta para o curso?','O mergulho do batismo pode contar para o curso Open Water. Confirme as condições com a equipe.']];
+const FQ=[['Preciso saber nadar muito bem?','Para o mergulho de experiência, basta se sentir confortável na água. O instrutor fica ao seu lado o tempo todo e explica tudo antes.'],['Tenho medo. Mesmo assim posso tentar?','Pode. O briefing serve justamente para isso: você treina a respiração e os sinais antes, e o mergulho é no seu ritmo.'],['Preciso levar algum equipamento?','Não. No mergulho de experiência e nos cursos o equipamento é fornecido. Se quiser ter o seu, a equipe ajuda a escolher.'],['Posso mergulhar se tenho algum problema de saúde?','Antes do mergulho você responde a um questionário de saúde. Dependendo das respostas, pode ser preciso liberação médica.'],['O mergulho de experiência conta para o curso?','Ele pode contar para o curso Open Water. Confirme as condições com a equipe.']];
 $('#fq').innerHTML=FQ.map((f,i)=>`<details class="rv" ${i===0?'open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 /* formulário que monta a mensagem */
-const LVS=['Nunca mergulhei','Fiz batismo','Sou certificado','Avançado ou mais'];
-const INT=['Batismo','Curso de mergulho','Mergulho em Ilha Grande','Viagem nacional','Viagem internacional','Evento corporativo','Mergulho em família','Compra de equipamento','Manutenção de equipamento'];
+const LVS=['Nunca mergulhei','Já fiz mergulho de experiência','Sou certificado','Avançado ou mais'];
+const INT=['Mergulho de experiência','Curso de mergulho','Mergulho em Ilha Grande','Viagem nacional','Viagem internacional','Evento corporativo','Mergulho em família','Compra de equipamento','Manutenção de equipamento'];
 $('#lv').innerHTML=LVS.map((l,i)=>`<label><input type="radio" name="lv" value="${l}" ${i===0?'checked':''}><span>${l}</span></label>`).join('');
 $('#it').innerHTML=INT.map(l=>`<label><input type="checkbox" value="${l}"><span>${l}</span></label>`).join('');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-int]');if(!a)return;const v=a.dataset.int;$$('#it input').forEach(c=>{if(c.value===v)c.checked=true});if(a.dataset.msg)$('#fmsg').value=a.dataset.msg});
@@ -487,7 +489,7 @@ function setup(){
  if(window.Lenis){lenis=new Lenis({lerp:.1,autoRaf:false});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:a.getAttribute('href')==='#topo'?0:-20})}}))}
  /* quanto mais você desce, mais fundo e escuro fica o mar */
- const cols=['#0a6f96','#075a80','#06466b','#053656','#042843','#031a2e'];
+ const cols=['#034E84','#04447c','#053a72','#072d68','#091c5b','#0B014A'];
  const ci=G.utils.interpolate(cols);
  ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{document.body.style.background=ci(s.progress);$('#gi').style.height=s.progress*100+'%';$('#gm').textContent=Math.round(s.progress*40)+' m';$('#rays').style.opacity=1-s.progress}});
  const hs={trigger:'#topo',start:'top top',end:'bottom top',scrub:true};
